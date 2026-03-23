@@ -1,0 +1,13 @@
+{
+  "name": "aoineco-agent-wallet-ops",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/demo.js",
+    "demo": "node scripts/demo.js",
+    "check": "node scripts/demo.js > /tmp/aoineco-agent-wallet-ops-demo.log && tail -n +1 /tmp/aoineco-agent-wallet-ops-demo.log",
+    "export:proof": "node scripts/export-proof-bundles.js",
+    "export:packets": "node scripts/export-submission-packets.js"
+  }
+}

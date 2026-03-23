@@ -1,0 +1,118 @@
+{
+  "policy": {
+    "dailyLimitUsd": 300,
+    "allowedAssets": [
+      "USDt"
+    ],
+    "allowedActions": [
+      "transfer",
+      "payout"
+    ],
+    "approvalThresholdUsd": 150,
+    "dryRunDefault": true
+  },
+  "goal": {
+    "action": "payout",
+    "asset": "USDt",
+    "recipients": [
+      {
+        "name": "builder-1",
+        "amountUsd": 40,
+        "wallet": "0xB1"
+      },
+      {
+        "name": "builder-2",
+        "amountUsd": 55,
+        "wallet": "0xB2"
+      },
+      {
+        "name": "builder-3",
+        "amountUsd": 35,
+        "wallet": "0xB3"
+      }
+    ],
+    "rationale": "Contributor micro-payout batch for agent-assisted ops sprint"
+  },
+  "evaluation": {
+    "total": 130,
+    "requiresApproval": false,
+    "withinLimit": true,
+    "assetAllowed": true,
+    "actionAllowed": true,
+    "allowed": true
+  },
+  "receipt": {
+    "receiptVersion": "0.3",
+    "track": "tether",
+    "mode": "DRY_RUN",
+    "summary": {
+      "action": "payout",
+      "asset": "USDt",
+      "recipients": 3,
+      "totalUsd": 130,
+      "requiresApproval": false,
+      "allowed": true
+    },
+    "actionPreview": {
+      "type": "batched_payout",
+      "previewLines": [
+        "builder-1: $40 USDt",
+        "builder-2: $55 USDt",
+        "builder-3: $35 USDt"
+      ],
+      "policyDecision": "ALLOW",
+      "intentId": "b24db0174411d006143229d8fe4e6d14",
+      "actionHash": "b24db0174411d006143229d8fe4e6d1452cab227b257146c981b7f5e217e0880"
+    },
+    "timeline": [
+      "goal_received",
+      "policy_loaded",
+      "plan_generated",
+      "action_preview_rendered",
+      "execution_simulated",
+      "proof_bundle_ready"
+    ],
+    "evidence": {
+      "rationale": "Contributor micro-payout batch for agent-assisted ops sprint",
+      "recipients": [
+        {
+          "name": "builder-1",
+          "amountUsd": 40,
+          "wallet": "0xB1"
+        },
+        {
+          "name": "builder-2",
+          "amountUsd": 55,
+          "wallet": "0xB2"
+        },
+        {
+          "name": "builder-3",
+          "amountUsd": 35,
+          "wallet": "0xB3"
+        }
+      ],
+      "guardrails": {
+        "dailyLimitUsd": 300,
+        "allowedAssets": [
+          "USDt"
+        ],
+        "allowedActions": [
+          "transfer",
+          "payout"
+        ],
+        "approvalThresholdUsd": 150,
+        "dryRunDefault": true
+      },
+      "benchmarkEdge": "bounded autonomy + reviewable evidence",
+      "humanGate": {
+        "triggered": false,
+        "thresholdUsd": 150
+      },
+      "settlementSurface": {
+        "walletMode": "agent_wallet_ops",
+        "settlementPath": "wallet_runner_adapter",
+        "intentId": "b24db0174411d006143229d8fe4e6d14"
+      }
+    }
+  }
+}
