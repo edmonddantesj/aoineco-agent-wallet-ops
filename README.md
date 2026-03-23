@@ -1,73 +1,69 @@
 # Aoineco Agent Wallet Ops
 
-Proof-first demo scaffold for two parallel hackathon tracks:
-- Tether Hackathon Galactica — Agent Wallets
-- Polkadot Solidity Hackathon — AI-powered Solidity dapp
+A controllable USDT payout operations layer for AI agents.
 
-## Current state
-This is an early scaffold focused on:
-- policy-bounded agent actions
-- dry-run execution
-- structured receipts
-- reviewable evidence output
-- benchmark-informed differentiation against DoraHacks submissions
+Aoineco Agent Wallet Ops is designed to make agent-driven wallet activity easier to review, bound, and trust in operational settings such as contributor payouts, vendor disbursements, contractor payments, and lightweight treasury workflows.
 
-## Positioning
-This project is not trying to win by claiming the loudest autonomy.
-It is trying to win by making agent wallet and intent execution **reviewable, bounded, and legible**.
+Instead of asking users to hand a wallet to a black-box agent, this project focuses on visible policy guardrails, approval thresholds, structured action previews, and proof-first receipts that can be inspected before funds move.
+
+## Core idea
+
+The system turns wallet automation into a bounded review loop:
+
+1. load a wallet policy
+2. receive an operational goal
+3. generate a structured payout/action plan
+4. evaluate it against visible rules
+5. surface approval requirements
+6. export proof-first evidence and receipts
+
+## What it emphasizes
+
+- allowed assets and allowed actions
+- daily spend limits
+- human approval thresholds
+- inspectable plan previews
+- replayable proof bundles
+- explicit execution boundaries
+
+## Why it exists
+
+Most agent-wallet demos emphasize autonomy first.
+This project emphasizes operational trust first:
+
+- not "trust the agent"
+- but **inspect the plan**
+
+The goal is to make small, policy-bounded wallet operations legible enough for real review workflows.
 
 ## Quickstart
+
 ```bash
 npm run demo
 npm run export:proof
 npm run export:packets
 ```
 
-## Architecture
-- `src/core`: policy, receipt schemas, and evidence model
-- `src/agent`: planning + policy evaluation + preview flow
-- `src/contracts`: Solidity boundary (Polkadot IntentEscrow path)
-- `scripts/`: export scripts for proof bundles and submission packets
-- `output/`: generated proof bundles and submission packets for each track
+## Repository structure
+
+- `src/core` — policy evaluation and wallet-operation guardrails
+- `src/agent` — demo orchestration and bounded planning flow
+- `scripts/` — proof bundle and packet export scripts
+- `output/` — generated receipts and submission-facing artifacts
+- `docs/` — capture notes, demo narration, checklist, and form drafts
 
 ## Demo flow
-The current script:
-1. loads a policy
-2. accepts a mocked operational goal
-3. produces a bounded execution plan
-4. simulates execution
-5. prints a proof bundle
-6. exports track-specific proof bundles for Tether and Polkadot
 
-Generated artifacts:
-- `output/tether-proof-bundle.json`
-- `output/polkadot-proof-bundle.json`
-- `output/tether-submission-packet.md`
-- `output/polkadot-submission-packet.md`
+The current demo shows:
 
-## Planned folders
-- `src/core` — policy + receipt types
-- `src/agent` — plan + execution orchestrator
-- `src/contracts` — Solidity stubs for Polkadot path
-- `docs` — pitch / submission notes / capture checklist / submission drafts
+1. a policy being loaded
+2. a payout goal being parsed into a structured plan
+3. policy evaluation and approval gating
+4. an inspectable proof bundle being generated
+5. the settlement boundary being made explicit
 
-## Hackathon fit
-### Tether
-Built around agent-wallet operations, bounded execution, and auditable receipts.
+## Current public framing
 
-### Polkadot
-Extends the same model into Solidity-based bounded execution and event-backed verification.
+Aoineco Agent Wallet Ops is a controllable wallet-operations layer for AI agents, built around bounded actions, visible approval logic, and proof-first receipts.
 
-## Submission-prep docs
-- `docs/HACKATHON_SUBMIT_CHECKLIST.md`
-- `docs/DEMO_CAPTURE_SHOTLIST.md`
-- `docs/DEMO_NARRATION_SCRIPT.md`
-- `docs/SUBMISSION_FORM_DRAFTS.md`
-- `docs/FINAL_SUBMIT_PASTE_BLOCKS.md`
-
-## Reviewer takeaway
-This repo is optimized for fast reviewer comprehension:
-- run the demo
-- inspect the proof bundle
-- verify the policy guardrails
-- compare the Tether wallet-ops story and the Polkadot IntentEscrow story
+It is designed to reduce wallet review from **trusting the agent** to **inspecting the plan**.
